@@ -1,0 +1,6 @@
+{
+  "name": "HealSpace",
+  "description": "Your Space. Your Feelings. Your Journey. A peaceful AI-powered mental wellness sanctuary with 360° nature experiences, healing melodies, private journaling, mood tracking, and a safe moderated community.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Fraunces", "Noto Sans Devanagari", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #faf8f5;
+    color: #242230;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Soft Glassmorphism Surface */
+.glass-surface {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(119, 107, 168, 0.14);
+}
+
+.glass-surface-tint {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(243, 241, 248, 0.74) 55%, rgba(235, 246, 243, 0.76) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(119, 107, 168, 0.15);
+}
+
+/* Gentle organic animations (compositor-only transforms and opacity) */
+@keyframes floatLeaf {
+  0% {
+    transform: translate3d(0, -8%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(38px, 108vh, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fireflyGlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(12px, -18px, 0) scale(1.15);
+    opacity: 0.85;
+  }
+}
+
+@keyframes waterRipple {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scaleX(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(14px, -2px, 0) scaleX(1.04);
+    opacity: 0.55;
+  }
+}
+
+@keyframes petalBloom {
+  0%, 100% {
+    transform: scale(0.96) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.04) rotate(6deg);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float-leaf {
+  animation: floatLeaf 18s linear infinite;
+}
+
+.animate-firefly {
+  animation: fireflyGlow 6s ease-in-out infinite;
+}
+
+.animate-water {
+  animation: waterRipple 9s ease-in-out infinite;
+}
+
+.animate-bloom {
+  animation: petalBloom 8s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-leaf,
+  .animate-firefly,
+  .animate-water,
+  .animate-bloom,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+}
